@@ -1,0 +1,160 @@
+@import "tailwindcss";
+
+/*
+ * MS Urology Patient Portal — Design System
+ * Visual DNA: Mayo Clinic / Cleveland Clinic / Memorial Sloan Kettering
+ * Serif + sans pairing, cream ground, deep navy, generous whitespace
+ */
+
+@theme {
+  /* Colors */
+  --color-cream: #fdfcf8;
+  --color-cream-dark: #f5f3ed;
+  --color-cream-darker: #eae7df;
+
+  --color-navy: #1a3a52;
+  --color-navy-light: #2a5070;
+  --color-navy-lighter: #3a6a8e;
+
+  --color-slate: #2d3748;
+  --color-slate-light: #4a5568;
+  --color-slate-lighter: #718096;
+
+  --color-ochre: #c17f3e;
+  --color-ochre-light: #d4a574;
+  --color-ochre-bg: #faf3eb;
+
+  --color-terracotta: #b85c3a;
+
+  --color-rule: #e2dfd8;
+  --color-rule-light: #eeece6;
+
+  --color-success: #2d7a4f;
+  --color-danger: #c53030;
+  --color-warning: #d69e2e;
+
+  --color-white: #ffffff;
+
+  /* Typography */
+  --font-serif: "Source Serif 4", "Georgia", serif;
+  --font-sans: "Inter", system-ui, -apple-system, sans-serif;
+
+  /* Spacing scale */
+  --spacing-18: 4.5rem;
+  --spacing-88: 22rem;
+  --spacing-112: 28rem;
+  --spacing-128: 32rem;
+
+  /* Shadows — extremely subtle */
+  --shadow-subtle: 0 1px 2px rgba(26, 58, 82, 0.04);
+  --shadow-card: 0 1px 3px rgba(26, 58, 82, 0.06);
+}
+
+/* Global typography */
+html {
+  font-family: var(--font-sans);
+  font-size: 16px;
+  line-height: 1.6;
+  color: var(--color-slate);
+  background-color: var(--color-cream);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  margin: 0;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-serif);
+  font-weight: 600;
+  line-height: 1.3;
+  color: var(--color-navy);
+  letter-spacing: -0.01em;
+  margin: 0;
+}
+
+h1 {
+  font-size: 1.75rem;
+  font-weight: 700;
+}
+
+h2 {
+  font-size: 1.375rem;
+}
+
+h3 {
+  font-size: 1.125rem;
+}
+
+p {
+  margin: 0;
+}
+
+/* Focus states — visible, considered, not garish */
+*:focus-visible {
+  outline: 2px solid var(--color-navy-lighter);
+  outline-offset: 2px;
+  border-radius: 2px;
+}
+
+/* Hairline rules */
+hr {
+  border: none;
+  border-top: 1px solid var(--color-rule);
+}
+
+/* Links */
+a {
+  color: var(--color-navy);
+  text-decoration: underline;
+  text-decoration-color: var(--color-rule);
+  text-underline-offset: 2px;
+  transition: color 200ms ease-out, text-decoration-color 200ms ease-out;
+}
+
+a:hover {
+  color: var(--color-navy-light);
+  text-decoration-color: var(--color-navy-light);
+}
+
+/* Scrollbar styling — subtle */
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--color-cream-darker);
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-slate-lighter);
+}
+
+/* Fade-in animation — single orchestrated entrance */
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-up {
+  animation: fade-up 400ms ease-out both;
+}
+
+/* Stagger children */
+.stagger > *:nth-child(1) { animation-delay: 0ms; }
+.stagger > *:nth-child(2) { animation-delay: 60ms; }
+.stagger > *:nth-child(3) { animation-delay: 120ms; }
+.stagger > *:nth-child(4) { animation-delay: 180ms; }
+.stagger > *:nth-child(5) { animation-delay: 240ms; }
